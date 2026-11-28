@@ -1,76 +1,71 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InstaMaster AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Account Creator</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f5f5;font-family:Arial,sans-serif;color:#222}
-header{background:linear-gradient(120deg,#833ab4,#fd1d1d,#fcb045);color:white;padding:25px 18px;text-align:center}
-header h2{margin:0;font-size:25px}
-header p{margin-bottom:0}
-.container{padding:18px;max-width:500px;margin:auto}
-.card{background:white;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
-.card h3{margin-top:0}
-button{background:#c13584;color:white;border:0;padding:13px;border-radius:9px;width:100%;font-size:15px;margin-top:8px}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin:8px 0}
-.result{font-size:14px;color:#555;margin-top:10px}
-footer{text-align:center;padding:20px;color:#777}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f7f3f8;
+ color:#222;
+}
+header{
+ background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+}
+header h1{margin:0;font-size:25px}
+.container{
+ max-width:450px;
+ margin:20px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:20px;
+ margin-bottom:18px;
+ border-radius:15px;
+ box-shadow:0 3px 12px #ddd;
+}
+h3{margin-top:0}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:9px;
+ margin:10px 0;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:9px;
+ background:#c13584;
+ color:white;
+ font-size:16px;
+ margin-top:10px;
+ cursor:pointer;
+}
+.secondary{background:#833ab4}
+.result{
+ background:#f5edf5;
+ padding:12px;
+ border-radius:8px;
+ margin-top:12px;
+ overflow-wrap:anywhere;
+}
+footer{text-align:center;color:#777;padding:20px}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>InstaMaster AI</h2>
-<p>Your Instagram Assistant</p>
-</header>
-
-<div class="container">
-
-<div class="card">
-<h3>👋 Welcome</h3>
-<p>Explore your Instagram assistant tools.</p>
-</div>
-
-<div class="card">
-<h3>👤 Profile Lookup</h3>
-<input id="username" placeholder="Enter Instagram username">
-<button onclick="lookup()">Check Username</button>
-<div class="result" id="lookupResult"></div>
-</div>
-
-<div class="card">
-<h3>📊 Instagram Growth</h3>
-<p>Learn ways to improve your Instagram presence.</p>
-<button onclick="showGrowth()">Growth Tips</button>
-<div class="result" id="growthResult"></div>
-</div>
-
-<div class="card">
-<h3>🔒 Account Safety</h3>
-<p>Keep your account protected.</p>
-<button onclick="showSafety()">Safety Tips</button>
-<div class="result" id="safetyResult"></div>
-</div>
-
-</div>
-
-<footer>InstaMaster AI © 2026</footer>
-
-<script>
-function lookup(){
-let name=document.getElementById("username").value.trim();
-document.getElementById("lookupResult").textContent=
-name ? "Username entered: @"+name+". This demo does not access Instagram account data." : "Please enter a username.";
-}
-function showGrowth(){
-document.getElementById("growthResult").textContent=
-"Post consistently, use relevant hashtags, create engaging Reels and interact with your audience.";
-}
-function showSafety(){
-document.getElementById("safetyResult").textContent=
-"Use a strong password, enable two-factor authentication and never share your login details.";
-}
-</script>
-</body>
-                    </html>
+<h1>📸 Insta Account Creator</h1
