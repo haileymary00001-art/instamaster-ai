@@ -3,69 +3,251 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instagram Account Creator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Assistant</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
+ background:#f5eff6;
  font-family:Arial,sans-serif;
- background:#f7f3f8;
  color:#222;
 }
+
 header{
  background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);
  color:white;
  text-align:center;
- padding:30px 15px;
+ padding:25px 12px;
 }
-header h1{margin:0;font-size:25px}
+
+header h1{font-size:25px;margin:0 0 8px}
+header p{margin:0}
+
 .container{
- max-width:450px;
+ max-width:500px;
  margin:20px auto;
  padding:15px;
 }
+
 .card{
  background:white;
- padding:20px;
- margin-bottom:18px;
+ padding:22px;
  border-radius:15px;
- box-shadow:0 3px 12px #ddd;
+ margin-bottom:18px;
+ text-align:center;
 }
-h3{margin-top:0}
+
+h2{
+ font-size:21px;
+ margin:12px 0 25px;
+}
+
 input{
  width:100%;
- padding:14px;
+ padding:17px;
  border:1px solid #ddd;
- border-radius:9px;
- margin:10px 0;
- font-size:16px;
+ border-radius:12px;
+ font-size:17px;
+ margin-bottom:15px;
 }
+
 button{
  width:100%;
- padding:14px;
+ padding:17px;
  border:0;
- border-radius:9px;
+ border-radius:12px;
  background:#c13584;
  color:white;
- font-size:16px;
- margin-top:10px;
+ font-size:17px;
+ margin:7px 0;
  cursor:pointer;
 }
-.secondary{background:#833ab4}
+
 .result{
- background:#f5edf5;
- padding:12px;
- border-radius:8px;
- margin-top:12px;
+ background:#f0f0f0;
+ padding:17px;
+ border-radius:12px;
+ font-size:18px;
+ margin:7px 0;
  overflow-wrap:anywhere;
 }
-footer{text-align:center;color:#777;padding:20px}
+
+#message{
+ text-align:center;
+ color:#16834b;
+ font-size:17px;
+ padding:15px;
+}
+
+footer{
+ text-align:center;
+ padding:20px;
+ color:#777;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>📸 Insta Account Creator</h1
+<h1>📸 Instagram Assistant</h1>
+<p>Generate your Instagram account details</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>👤 Username Generator</h2>
+
+<input id="name" placeholder="Enter your name">
+
+<button onclick="generateUsername()">
+Generate Username
+</button>
+
+<div class="result" id="username">
+Your username appears here
+</div>
+
+<button onclick="copyText('username')">
+Copy Username
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🔐 Password Generator</h2>
+
+<button onclick="generatePassword()">
+Generate Password
+</button>
+
+<div class="result" id="password">
+Your password appears here
+</div>
+
+<button onclick="copyText('password')">
+Copy Password
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>📸 Instagram</h2>
+
+<button onclick="openInstagram()">
+Open Instagram
+</button>
+
+<button onclick="createAccount()">
+Create Instagram Account
+</button>
+
+</div>
+
+<div id="message"></div>
+
+</div>
+
+<footer>
+Instagram Assistant © 2026
+</footer>
+
+<script>
+
+function randomNumber(max){
+ const array = new Uint32Array(1);
+ crypto.getRandomValues(array);
+ return array[0] % max;
+}
+
+function generateUsername(){
+
+ let name=document.getElementById("name")
+ .value.trim().toLowerCase()
+ .replace(/[^a-z0-9]/g,"");
+
+ if(!name){
+ name="instauser";
+ }
+
+ let number=randomNumber(90000)+10000;
+
+ document.getElementById("username").textContent=
+ name+number;
+
+ document.getElementById("message").textContent=
+ "Username generated!";
+}
+
+function generatePassword(){
+
+ const chars=
+ "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+
+ let password="";
+
+ for(let i=0;i<16;i++){
+ password+=chars[randomNumber(chars.length)];
+ }
+
+ document.getElementById("password").textContent=
+ password;
+
+ document.getElementById("message").textContent=
+ "Password generated!";
+}
+
+async function copyText(id){
+
+ let text=document.getElementById(id).textContent;
+
+ if(text.includes("appears here")){
+ document.getElementById("message").textContent=
+ "Generate something first!";
+ return;
+ }
+
+ try{
+ await navigator.clipboard.writeText(text);
+ }catch(e){
+ const input=document.createElement("textarea");
+ input.value=text;
+ input.style.position="fixed";
+ input.style.opacity="0";
+ document.body.appendChild(input);
+ input.select();
+ const copied=document.execCommand("copy");
+ input.remove();
+
+ if(!copied){
+ document.getElementById("message").textContent=
+ "Please select and copy the text manually.";
+ return;
+ }
+ }
+
+ document.getElementById("message").textContent="Copied!";
+}
+
+function openInstagram(){
+ window.open("https://www.instagram.com/","_blank");
+}
+
+function createAccount(){
+ window.open(
+ "https://www.instagram.com/accounts/emailsignup/",
+ "_blank"
+ );
+}
+
+</script>
+
+</body>
+ </html>
